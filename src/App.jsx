@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import ScrollToTop from './components/ScrollToTop';
@@ -26,19 +26,31 @@ function App() {
   const params = new URLSearchParams(window.location.search);
   const preview = params.get('site');
 
-  if (
+  const isAlmostBaked =
     hostname === 'almostbakedco.shrived.online' ||
     hostname === 'www.almostbakedco.shrived.online' ||
-    preview === 'almostbakedco'
-  ) {
+    preview === 'almostbakedco';
+
+  const isTirupati =
+    hostname === 'tirupatienterprises.shrived.online' ||
+    hostname === 'www.tirupatienterprises.shrived.online' ||
+    preview === 'tirupati';
+
+  useEffect(() => {
+    if (isAlmostBaked) {
+      document.title = 'Almost Baked Co. | Artisanal Bakery & Custom Bakes';
+    } else if (isTirupati) {
+      document.title = 'Tirupati Enterprises | Readymade Garments & Hosiery';
+    } else {
+      document.title = 'SHRIVEDH | Innovative Digital Solutions';
+    }
+  }, [isAlmostBaked, isTirupati]);
+
+  if (isAlmostBaked) {
     return <BusinessLanding businessKey="almostbakedco" />;
   }
 
-  if (
-    hostname === 'tirupatienterprises.shrived.online' ||
-    hostname === 'www.tirupatienterprises.shrived.online' ||
-    preview === 'tirupati'
-  ) {
+  if (isTirupati) {
     return <BusinessLanding businessKey="tirupati" />;
   }
 
