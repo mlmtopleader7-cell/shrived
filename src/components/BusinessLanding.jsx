@@ -14,8 +14,8 @@ const BUSINESS_DATA = {
     enterpriseType: "Micro Enterprise (MSME Verified)",
     established: "01 November 2024",
     address: "01, Near Bus Stand, Tunki Bk, Buldhana, Maharashtra - 444204",
-    phone: "+91 7620783682",
-    phoneRaw: "917620783682",
+    phone: "+91 9225317460",
+    phoneRaw: "919225317460",
     email: "itisyourshuu5261@gmail.com",
     whatsappText:
       "Hi Almost Baked Co.! I would like to check your menu and place an order.",
